@@ -16,6 +16,8 @@ This project demonstrates security monitoring, authentication failure detection,
 
 Initiated an SSH connection from Kali Linux to the Ubuntu server using the following command:
 
+![Failed SSH Authentication](06-ssh-failed-authentication.png)
+
 ```bash
 ssh marlan@192.168.56.103
 ```
@@ -27,6 +29,9 @@ The server terminated the connection after reaching the configured maximum authe
 ## 2. Security Log Investigation
 
 Reviewed SSH service logs on the Ubuntu server using:
+
+![SSH Authentication Logs](07-ssh-authentication-logs.png)
+
 
 ```bash
 sudo journalctl -u ssh
@@ -43,6 +48,8 @@ Identified the following security events:
 ## 3. Targeted Log Filtering
 
 Filtered SSH logs to isolate failed authentication events.
+
+![Failed Login Filtering](08-ssh-failed-login-filter.png)
 
 ```bash
 sudo journalctl -u ssh | grep -i "failed password"
